@@ -1,0 +1,228 @@
+:root {
+  /* Design tokens (light theme). These drive colors across the UI. */
+  --bg: #f7f7f9;
+  --text: #111827;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --border: #e5e7eb;
+  --primary: #2563eb;
+  --primary-contrast: #ffffff;
+  --danger: #b91c1c;
+}
+
+body.theme-dark {
+  /* Dark theme overrides. Toggled by adding .theme-dark on <body>. */
+  --bg: #0b0f17;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --card: #0f172a;
+  --border: #1f2937;
+  --primary: #60a5fa;
+  --primary-contrast: #0b0f17;
+}
+
+/* Base reset and document-level typography */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.app {
+  /* Page container with max content width and balanced padding */
+  min-height: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.app__header, .app__footer {
+  /* Header/footer layout: horizontal with spacing */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.app__title {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.section-title {
+  /* Reusable section title styling */
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.search {
+  margin: 16px 0 24px;
+}
+
+.search__form {
+  /* Input + button layout */
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+}
+
+.input {
+  /* Accessible input with clear focus ring and rounded corners */
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  outline: none;
+}
+.input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 20%, transparent);
+}
+
+.btn {
+  /* Primary button: solid with subtle interaction states */
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--primary-contrast);
+  cursor: pointer;
+}
+.btn:hover { filter: brightness(1.05); }
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn--ghost {
+  /* Neutral/secondary button for header actions */
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text);
+}
+.btn--ghost:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
+
+.search__history { margin-top: 16px; }
+.history-list {
+  /* Recent searches displayed as a wrap-around chips row */
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.history-list__item {
+  margin: 0;
+}
+.chip {
+  /* Clickable chip used for past searches */
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--primary); }
+
+.result { margin-top: 8px; }
+
+.loading {
+  /* Inline loading indicator with spinner and hint text */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+}
+.spinner {
+  /* CSS spinner using border animation */
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error {
+  /* Error box with subtle red tone and clear contrast */
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--danger) 40%, var(--border));
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: color-mix(in srgb, var(--danger) 80%, var(--text));
+  margin-bottom: 12px;
+}
+
+.card {
+  /* Surface card used by the current weather area */
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.02), 0 2px 4px rgba(0,0,0,0.03);
+}
+
+.current {
+  /* Grid for current metrics: temperature, weather, humidity, wind */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.current__item {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--card) 85%, transparent);
+}
+.metric__label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.metric__value {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.forecast { margin-top: 16px; }
+.forecast__grid {
+  /* Forecast grid: 3 equal columns on desktop */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.forecast__item {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+.forecast__date {
+  font-size: 14px;
+  color: var(--muted);
+}
+.forecast__desc {
+  margin: 6px 0;
+}
+.forecast__temp {
+  font-weight: 600;
+}
+
+@media (max-width: 760px) {
+  /* Responsive: denser layout on small screens */
+  .current { grid-template-columns: repeat(2, 1fr); }
+  .forecast__grid { grid-template-columns: 1fr; }
+}

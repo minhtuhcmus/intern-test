@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thời tiết theo thành phố</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app">
+    <!-- App header: title + theme toggle -->
+    <header class="app__header">
+      <h1 class="app__title">Thời tiết</h1>
+      <button id="themeToggle" class="btn btn--ghost" aria-label="Chuyển chế độ sáng/tối">🌓</button>
+    </header>
+
+    <!-- Search section: input + submit + recent searches -->
+    <section class="search">
+      <form id="searchForm" class="search__form" autocomplete="off">
+        <input id="cityInput" class="input" type="text" name="city" placeholder="Nhập tên thành phố (VD: Hà Nội)" required />
+        <button class="btn" type="submit">Xem thời tiết</button>
+      </form>
+      <div class="search__history">
+        <h2 class="section-title">Lịch sử tìm kiếm</h2>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+    </section>
+
+    <!-- Result section: loading, error, current conditions, forecast -->
+    <section class="result">
+      <div id="loading" class="loading" hidden>
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Đang tải dữ liệu...</span>
+      </div>
+      <div id="error" class="error" role="alert" hidden></div>
+
+      <!-- Current weather card -->
+      <article id="currentCard" class="card" hidden>
+        <h2 class="section-title" id="cityName">—</h2>
+        <div class="current">
+          <div class="current__item">
+            <div class="metric">
+              <div class="metric__label">Nhiệt độ</div>
+              <div class="metric__value" id="temp">—</div>
+            </div>
+          </div>
+          <div class="current__item">
+            <div class="metric">
+              <div class="metric__label">Thời tiết</div>
+              <div class="metric__value" id="desc">—</div>
+            </div>
+          </div>
+          <div class="current__item">
+            <div class="metric">
+              <div class="metric__label">Độ ẩm</div>
+              <div class="metric__value" id="humidity">—</div>
+            </div>
+          </div>
+          <div class="current__item">
+            <div class="metric">
+              <div class="metric__label">Tốc độ gió</div>
+              <div class="metric__value" id="wind">—</div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3-day forecast -->
+      <section id="forecast" class="forecast" hidden>
+        <h3 class="section-title">Dự báo 3 ngày</h3>
+        <div id="forecastGrid" class="forecast__grid"></div>
+      </section>
+    </section>
+
+    <!-- Footer: API attribution -->
+    <footer class="app__footer">
+      <small>API: Open‑Meteo (không cần API key)</small>
+    </footer>
+  </div>
+
+  <script src="./script.js"></script>
+  <noscript>Trình duyệt của bạn cần bật JavaScript để xem ứng dụng.</noscript>
+</body>
+</html>
+
+
